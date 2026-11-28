@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('./db');
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json());
 app.use(express.static('public'));
 
@@ -25,6 +26,5 @@ app.post('/login', (req, res) => {
   }
   res.sendStatus(401);
 });
-
 
 

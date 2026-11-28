@@ -29,6 +29,11 @@ describe('GET /users/:id', () => {
     expect(res.status).toBe(400);
   });
 
+  test('ne divulgue pas la technologie du serveur', async () => {
+    const res = await request(app).get('/users/1');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
   test("résiste à une tentative d'injection SQL", async () => {
     const attaque = encodeURIComponent('1; DROP TABLE users;--');
     const res = await request(app).get('/users/' + attaque);
